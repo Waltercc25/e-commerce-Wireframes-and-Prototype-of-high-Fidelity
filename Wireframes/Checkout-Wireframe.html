@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Checkout Page</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #f5f5f5; padding: 20px; color: #333; }
+        .wireframe-container { max-width: 1400px; margin: 0 auto; background-color: #fff; border: 2px solid #000; padding: 20px; }
+        .title { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #000; padding-bottom: 15px; }
+        .checkout-title-wf { font-size: 28px; font-weight: bold; text-align: center; margin-bottom: 40px; }
+        .progress-steps-wf { display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; max-width: 900px; margin-left: auto; margin-right: auto; }
+        .step-wf { display: flex; flex-direction: column; align-items: center; flex: 1; }
+        .step-number-wf { width: 50px; height: 50px; border-radius: 50%; background-color: #1d67cd; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px; }
+        .step-number-wf.inactive { background-color: #e0e0e0; color: #999; }
+        .step-label-wf { font-size: 12px; text-align: center; }
+        .step-line-wf { flex: 1; height: 3px; background-color: #ddd; margin: 0 10px 35px; }
+        .step-line-wf.active { background-color: #27ae60; }
+        .checkout-wrapper-wf { display: grid; grid-template-columns: 1fr 400px; gap: 40px; }
+        .checkout-step-wf { border: 2px solid #333; padding: 40px; background-color: #fff; border-radius: 10px; }
+        .step-content-wf h2 { font-size: 20px; font-weight: bold; margin-bottom: 30px; }
+        .form-group-wf { margin-bottom: 20px; }
+        .form-group-wf label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-group-wf input, .form-group-wf select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; }
+        .form-row-wf { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .account-option-wf { border: 2px solid #ddd; padding: 25px; border-radius: 10px; margin-bottom: 20px; background-color: #fafafa; }
+        .delivery-option-wf { border: 2px solid #ddd; padding: 20px; border-radius: 10px; margin-bottom: 15px; }
+        .delivery-option-wf.selected { border-color: #1d67cd; background-color: #f0f7ff; }
+        .payment-method-wf { border: 2px solid #ddd; padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; }
+        .payment-method-wf.selected { border-color: #1d67cd; background-color: #f0f7ff; }
+        .payment-form-wf { margin-top: 20px; padding: 20px; background-color: #f8f9fa; border-radius: 10px; }
+        .banks-grid-wf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; }
+        .bank-logo-wf { border: 2px solid #ddd; padding: 20px; border-radius: 8px; text-align: center; }
+        .step-actions-wf { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 30px; border-top: 1px solid #ddd; }
+        .btn-back-wf, .btn-next-wf, .btn-complete-wf { padding: 12px 30px; border: 2px solid #000; border-radius: 5px; font-weight: bold; }
+        .btn-back-wf { background-color: #f0f0f0; }
+        .btn-next-wf { background-color: #1d67cd; color: #fff; }
+        .btn-complete-wf { background-color: #27ae60; color: #fff; }
+        .order-summary-wf { border: 2px solid #333; padding: 25px; background-color: #f8f9fa; border-radius: 10px; }
+        .order-summary-wf h3 { font-size: 20px; font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .order-item-wf { display: flex; gap: 15px; padding: 15px 0; border-bottom: 1px dashed #ddd; }
+        .order-item-image-wf { width: 60px; height: 60px; background-color: #e0e0e0; border: 1px solid #333; border-radius: 5px; }
+        .total-row-wf { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #ddd; }
+        .total-row-wf.final { border-top: 2px solid #333; font-size: 18px; font-weight: bold; margin-top: 10px; }
+        .notes { margin-top: 30px; padding: 20px; background-color: #fff3cd; border: 2px solid #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <h1 class="title">WIREFRAME - PÁGINA DE CHECKOUT</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">checkout - Baja Fidelidad</p>
+
+        <div style="border: 2px dashed #333; padding: 15px; margin-bottom: 20px; background-color: #e8e8e8; text-align: center;">HEADER</div>
+
+        <div class="checkout-title-wf">Finalizar Compra</div>
+
+        <div class="progress-steps-wf">
+            <div class="step-wf">
+                <div class="step-number-wf">1</div>
+                <div class="step-label-wf">Cuenta</div>
+            </div>
+            <div class="step-line-wf"></div>
+            <div class="step-wf">
+                <div class="step-number-wf inactive">2</div>
+                <div class="step-label-wf">Información</div>
+            </div>
+            <div class="step-line-wf"></div>
+            <div class="step-wf">
+                <div class="step-number-wf inactive">3</div>
+                <div class="step-label-wf">Entrega</div>
+            </div>
+            <div class="step-line-wf"></div>
+            <div class="step-wf">
+                <div class="step-number-wf inactive">4</div>
+                <div class="step-label-wf">Pago</div>
+            </div>
+        </div>
+
+        <div class="checkout-wrapper-wf">
+            <div class="checkout-step-wf">
+                <div class="step-content-wf">
+                    <h2>Paso 1: Iniciar Sesión o Registrarse</h2>
+                    <div class="account-option-wf">
+                        <h3>Ya tengo cuenta</h3>
+                        <div class="form-group-wf">
+                            <label>Correo electrónico</label>
+                            <input type="email">
+                        </div>
+                        <div class="form-group-wf">
+                            <label>Contraseña</label>
+                            <input type="password">
+                        </div>
+                        <button class="btn-next-wf">Iniciar Sesión</button>
+                    </div>
+                    <div style="text-align: center; margin: 20px 0;">o</div>
+                    <div class="account-option-wf">
+                        <h3>Crear cuenta nueva</h3>
+                        <button class="btn-back-wf">Continuar como invitado</button>
+                    </div>
+                    <div class="step-actions-wf">
+                        <div></div>
+                        <button class="btn-next-wf">Continuar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-summary-wf">
+                <h3>Resumen del Pedido</h3>
+                <div class="order-item-wf">
+                    <div class="order-item-image-wf"></div>
+                    <div style="flex: 1;">
+                        <div style="height: 15px; background-color: #ddd; margin-bottom: 5px;"></div>
+                        <div style="height: 12px; background-color: #ccc; width: 80px;"></div>
+                    </div>
+                    <div>$1,299</div>
+                </div>
+                <div class="total-row-wf"><span>Subtotal:</span><span>$1,299.00</span></div>
+                <div class="total-row-wf"><span>Envío:</span><span>Gratis</span></div>
+                <div class="total-row-wf final"><span>Total:</span><span>$1,299.00</span></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; border: 2px solid #333; padding: 40px; border-radius: 10px; background-color: #fff;">
+            <h2 style="margin-bottom: 20px;">Paso 2-4: (Se muestran según progreso)</h2>
+            <p style="color: #666; font-size: 14px;">Paso 2: Información (Nombre, Email, Teléfono, Dirección, Ciudad)<br>
+            Paso 3: Entrega (Estándar, Express, Recoger en tienda)<br>
+            Paso 4: Pago (Tarjeta, Transferencia bancaria con bancos)</p>
+        </div>
+
+        <div style="border: 2px dashed #333; padding: 30px; background-color: #1a1a2e; color: #fff; text-align: center; margin-top: 20px;">FOOTER</div>
+
+        <div class="notes">
+            <h3>📋 Notas:</h3>
+            <ul>
+                <li><strong>Progress Steps:</strong> 4 pasos (Cuenta | Información | Entrega | Pago)</li>
+                <li><strong>Grid:</strong> 1fr formulario | 400px resumen (sticky)</li>
+                <li><strong>Paso 1:</strong> Login o continuar como invitado</li>
+                <li><strong>Paso 2:</strong> Formulario de información de contacto y dirección</li>
+                <li><strong>Paso 3:</strong> Radio buttons para método de entrega</li>
+                <li><strong>Paso 4:</strong> Radio buttons para método de pago (Tarjeta con formulario | Transferencia con bancos)</li>
+                <li><strong>Resumen:</strong> Items del pedido | Subtotal | Envío | Total</li>
+                <li><strong>Botones:</strong> Volver | Continuar | Completar Pedido</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+

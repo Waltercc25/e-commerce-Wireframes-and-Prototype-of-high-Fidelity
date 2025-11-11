@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación de Pedido - STB GROUP</title>
+    <!-- Normalizar estilos -->
+    <link rel="stylesheet" href="../css/normalize.css">
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="../css/SalesStyle.css">
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree&display=swap" rel="stylesheet">
+    <!-- Icon fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .confirmation-container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 40px;
+            text-align: center;
+        }
+        .confirmation-icon {
+            width: 100px;
+            height: 100px;
+            background: #27ae60;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: #fff;
+            font-size: 3rem;
+        }
+        .confirmation-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .confirmation-message {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        .order-details {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .order-details h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            color: #666;
+        }
+        .detail-value {
+            font-weight: 600;
+            color: #333;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary-confirm {
+            padding: 15px 40px;
+            background: #1d67cd;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-primary-confirm:hover {
+            background: #1555a3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(29, 103, 205, 0.4);
+        }
+        .btn-secondary-confirm {
+            padding: 15px 40px;
+            background: transparent;
+            color: #1d67cd;
+            text-decoration: none;
+            border: 2px solid #1d67cd;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-secondary-confirm:hover {
+            background: #1d67cd;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-section container">
+            <a href="index.html" class="logo-link">
+                <img src="https://stbgroup.com.sv/wp-content/uploads/2023/07/cropped-stb_white-150x150.png" alt="STB Group Logo" class="logo-icon">
+                <span class="logo-text">STB GROUP</span>
+            </a>
+
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="SalesPage.HTML">Productos</a></li>
+                <li><a href="category.html?cat=Laptops">Laptops</a></li>
+                <li><a href="category.html?cat=Accesorios">Accesorios</a></li>
+                <li><a href="category.html?cat=Audio">Audio</a></li>
+                <li><a href="category.html?cat=Gaming">Gaming</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+
+            <div>
+                <a href="account.html" class="user"><i class="fa-solid fa-user"></i> Mi cuenta</a> 
+                <i id="cart-icon" class="fa-solid fa-cart-shopping cart"></i>
+                <p class="product-amount">0</p>                
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="confirmation-container">
+            <div class="confirmation-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h1 class="confirmation-title">¡Pedido Confirmado!</h1>
+            <p class="confirmation-message">
+                Gracias por tu compra. Hemos recibido tu pedido y te enviaremos un correo de confirmación en breve.
+            </p>
+
+            <div class="order-details" id="order-details">
+                <h3>Detalles del Pedido</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Número de pedido:</span>
+                    <span class="detail-value" id="order-number">#ORD-12345</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Fecha:</span>
+                    <span class="detail-value" id="order-date"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Total:</span>
+                    <span class="detail-value" id="order-total">$0.00</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Método de pago:</span>
+                    <span class="detail-value" id="payment-method">-</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="SalesPage.HTML" class="btn-primary-confirm">Seguir Comprando</a>
+                <a href="#" class="btn-secondary-confirm" onclick="window.print()">Imprimir Pedido</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div id="piedDePagina" class="container">
+            <div>
+                <ul>
+                    <li><a href="#">Acerca de</a></li>
+                    <li><a href="#">Socios</a></li>
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <ul>
+                    <li><a href="condiciones.html">Términos y condiciones</a></li>
+                    <li><a href="privacidad.html">Política de privacidad</a></li>
+                </ul>
+            </div>
+            <div>
+                <a href="index.html" class="logo-link-footer">
+                    <img src="https://stbgroup.com.sv/wp-content/uploads/2023/07/cropped-stb_white-150x150.png" alt="STB Group Logo" class="logo-icon-footer">
+                    <span class="logo-text-footer">STB GROUP</span>
+                </a>
+                <div id="social">
+                    <a href="#"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div id="copyright">
+            © STB GROUP. Derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Cargar datos del pedido desde localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
+            if (lastOrder) {
+                const orderNumber = document.getElementById('order-number');
+                const orderDate = document.getElementById('order-date');
+                const orderTotal = document.getElementById('order-total');
+                const paymentMethod = document.getElementById('payment-method');
+
+                // Generar número de pedido único
+                if (orderNumber) {
+                    const randomNum = Math.floor(Math.random() * 100000);
+                    orderNumber.textContent = `#ORD-${randomNum}`;
+                }
+
+                // Fecha actual
+                if (orderDate) {
+                    const now = new Date();
+                    orderDate.textContent = now.toLocaleDateString('es-ES', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                }
+
+                // Total del pedido
+                if (orderTotal && lastOrder.totals) {
+                    orderTotal.textContent = `$${lastOrder.totals.total.toFixed(2)}`;
+                }
+
+                // Método de pago
+                if (paymentMethod && lastOrder.step4) {
+                    const method = lastOrder.step4.paymentMethod;
+                    if (method === 'card') {
+                        paymentMethod.textContent = 'Tarjeta de crédito/débito';
+                    } else if (method === 'transfer') {
+                        paymentMethod.textContent = 'Transferencia bancaria';
+                    }
+                }
+            }
+        });
+    </script>
+    <script src="../js/app.js"></script>
+</body>
+</html>
+

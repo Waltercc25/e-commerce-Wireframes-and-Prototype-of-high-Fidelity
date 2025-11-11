@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Account Page</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #f5f5f5; padding: 20px; color: #333; }
+        .wireframe-container { max-width: 800px; margin: 0 auto; background-color: #fff; border: 2px solid #000; padding: 20px; }
+        .title { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #000; padding-bottom: 15px; }
+        .header-wf { border: 2px dashed #333; padding: 15px; margin-bottom: 20px; background-color: #e8e8e8; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo-wf { width: 120px; height: 50px; border: 1px solid #000; background-color: #ccc; display: flex; align-items: center; justify-content: center; }
+        .account-wrapper-wf { border: 2px solid #333; border-radius: 15px; overflow: hidden; background-color: #fff; }
+        .account-tabs-wf { display: flex; border-bottom: 2px solid #333; }
+        .tab-button-wf { flex: 1; padding: 20px; border: none; background-color: #f0f0f0; border-bottom: 3px solid transparent; cursor: pointer; }
+        .tab-button-wf.active { background-color: #fff; border-bottom-color: #1d67cd; color: #1d67cd; }
+        .account-form-wf { padding: 40px; display: none; }
+        .account-form-wf.active { display: block; }
+        .form-header-wf { text-align: center; margin-bottom: 30px; }
+        .form-header-wf h2 { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+        .form-group-wf { margin-bottom: 20px; }
+        .form-group-wf label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-group-wf input { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; }
+        .form-row-wf { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .password-wrapper-wf { position: relative; }
+        .toggle-password-wf { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: none; }
+        .checkbox-label-wf { display: flex; gap: 8px; align-items: center; }
+        .btn-submit-wf { width: 100%; padding: 15px; background-color: #1d67cd; color: #fff; border: none; border-radius: 8px; font-weight: bold; margin-top: 10px; }
+        .footer-wf { border: 2px dashed #333; padding: 30px 20px; background-color: #1a1a2e; color: #fff; text-align: center; margin-top: 20px; }
+        .notes { margin-top: 30px; padding: 20px; background-color: #fff3cd; border: 2px solid #ffc107; }
+        .notes h3 { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <h1 class="title">WIREFRAME - PÁGINA DE CUENTA</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">account.html - Baja Fidelidad</p>
+
+        <div class="header-wf">
+            <div class="header-content">
+                <div class="logo-wf">LOGO</div>
+                <div style="display: flex; gap: 10px;"><div style="border: 1px solid #333; padding: 8px;">👤 Mi cuenta</div><div style="border: 1px solid #333; padding: 8px;">🛒</div></div>
+            </div>
+        </div>
+
+        <div class="account-wrapper-wf">
+            <div class="account-tabs-wf">
+                <div class="tab-button-wf active">🔐 Iniciar Sesión</div>
+                <div class="tab-button-wf">➕ Crear Cuenta</div>
+            </div>
+
+            <div class="account-form-wf active">
+                <div class="form-header-wf">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Ingresa tus credenciales</p>
+                </div>
+                <div class="form-group-wf">
+                    <label>📧 Correo electrónico *</label>
+                    <input type="email" placeholder="tu@email.com">
+                </div>
+                <div class="form-group-wf">
+                    <label>🔒 Contraseña *</label>
+                    <div class="password-wrapper-wf">
+                        <input type="password" placeholder="••••••••">
+                        <button class="toggle-password-wf">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group-wf" style="display: flex; justify-content: space-between;">
+                    <div class="checkbox-label-wf"><input type="checkbox"> Recordar sesión</div>
+                    <a href="#" style="color: #1d67cd;">¿Olvidaste tu contraseña?</a>
+                </div>
+                <button class="btn-submit-wf">🔐 Iniciar Sesión</button>
+            </div>
+
+            <div class="account-form-wf">
+                <div class="form-header-wf">
+                    <h2>Crear Cuenta</h2>
+                    <p>Regístrate para disfrutar beneficios</p>
+                </div>
+                <div class="form-row-wf">
+                    <div class="form-group-wf">
+                        <label>👤 Nombre *</label>
+                        <input type="text" placeholder="Juan">
+                    </div>
+                    <div class="form-group-wf">
+                        <label>👤 Apellido *</label>
+                        <input type="text" placeholder="Pérez">
+                    </div>
+                </div>
+                <div class="form-group-wf">
+                    <label>📧 Correo electrónico *</label>
+                    <input type="email" placeholder="juan@email.com">
+                </div>
+                <div class="form-group-wf">
+                    <label>📞 Teléfono *</label>
+                    <input type="tel" placeholder="2222-1234">
+                </div>
+                <div class="form-group-wf">
+                    <label>🔒 Contraseña *</label>
+                    <div class="password-wrapper-wf">
+                        <input type="password" placeholder="Mínimo 8 caracteres">
+                        <button class="toggle-password-wf">👁️</button>
+                    </div>
+                    <small>Mínimo 8 caracteres</small>
+                </div>
+                <div class="form-group-wf">
+                    <label>🔒 Confirmar Contraseña *</label>
+                    <div class="password-wrapper-wf">
+                        <input type="password" placeholder="Repite tu contraseña">
+                        <button class="toggle-password-wf">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group-wf">
+                    <div class="checkbox-label-wf">
+                        <input type="checkbox" required>
+                        <span>Acepto términos y condiciones *</span>
+                    </div>
+                </div>
+                <div class="form-group-wf">
+                    <div class="checkbox-label-wf">
+                        <input type="checkbox">
+                        <span>Recibir ofertas por correo</span>
+                    </div>
+                </div>
+                <button class="btn-submit-wf">➕ Crear Cuenta</button>
+            </div>
+        </div>
+
+        <div class="footer-wf">© STB GROUP. Derechos reservados.</div>
+
+        <div class="notes">
+            <h3>📋 Notas:</h3>
+            <ul>
+                <li><strong>Tabs:</strong> Sistema de pestañas para alternar entre Login y Registro</li>
+                <li><strong>Login:</strong> Email | Contraseña (toggle) | Checkbox recordar | Link recuperar</li>
+                <li><strong>Registro:</strong> Nombre | Apellido | Email | Teléfono | Contraseña (toggle) | Confirmar | Checkboxes</li>
+                <li><strong>Toggle password:</strong> Botón para mostrar/ocultar contraseña</li>
+                <li><strong>Max-width:</strong> 600px, centrado</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+

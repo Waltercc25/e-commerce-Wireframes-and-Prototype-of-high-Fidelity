@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - STB GROUP</title>
+    <!-- Normalizar estilos -->
+    <link rel="stylesheet" href="../css/normalize.css">
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="../css/SalesStyle.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree&display=swap" rel="stylesheet">
+    <!-- Icon fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">    
+</head>
+<body>
+    <header>
+        <div class="header-section container">
+            <a href="index.html" class="logo-link">
+                <img src="https://stbgroup.com.sv/wp-content/uploads/2023/07/cropped-stb_white-150x150.png" alt="STB Group Logo" class="logo-icon">
+                <span class="logo-text">STB GROUP</span>
+            </a>
+
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="SalesPage.HTML">Productos</a></li>
+                <li><a href="category.html?cat=Laptops">Laptops</a></li>
+                <li><a href="category.html?cat=Accesorios">Accesorios</a></li>
+                <li><a href="category.html?cat=Audio">Audio</a></li>
+                <li><a href="category.html?cat=Gaming">Gaming</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+
+            <div>
+                <a href="account.html" class="user"><i class="fa-solid fa-user"></i> Mi cuenta</a> 
+                <i id="cart-icon" class="fa-solid fa-cart-shopping cart"></i>
+                <p class="product-amount">0</p>                
+            </div>
+
+            <div class="cart-products" id="products-id">
+                <p class="close-btn"><i class="fa-solid fa-circle-xmark"></i></p>
+                <h3>Mi carrito</h3>
+                <div class="cart-items">
+
+                </div>
+                <h2>SubTotal: $<strong class="price-total">0</strong></h2>
+                <div class="cart-actions">
+                    <a href="cart.html" class="vercarrito">Ver carrito</a>
+                    <a href="checkout.html" class="btn-pagar">Pagar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container checkout-container">
+            <h1 class="checkout-title">Finalizar Compra</h1>
+            
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Cuenta</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Información</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Entrega</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Pago</div>
+                </div>
+            </div>
+
+            <div class="checkout-wrapper">
+                <!-- Paso 1: Cuenta -->
+                <div class="checkout-step active" id="step-1">
+                    <div class="step-content">
+                        <h2>Paso 1: Iniciar Sesión o Registrarse</h2>
+                        <div class="account-options">
+                            <div class="account-option">
+                                <h3>Ya tengo cuenta</h3>
+                                <form id="login-form">
+                                    <div class="form-group">
+                                        <label for="email-login">Correo electrónico</label>
+                                        <input type="email" id="email-login" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="password-login">Contraseña</label>
+                                        <input type="password" id="password-login" required>
+                                    </div>
+                                    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                                </form>
+                            </div>
+                            <div class="divider">
+                                <span>o</span>
+                            </div>
+                            <div class="account-option">
+                                <h3>Crear cuenta nueva</h3>
+                                <button type="button" class="btn-secondary" onclick="skipToStep2()">Continuar como invitado</button>
+                                <p class="register-hint">También puedes crear una cuenta después</p>
+                            </div>
+                        </div>
+                        <div class="step-actions">
+                            <button type="button" class="btn-next" onclick="nextStep()">Continuar como invitado</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 2: Información -->
+                <div class="checkout-step" id="step-2">
+                    <div class="step-content">
+                        <h2>Paso 2: Información de Contacto</h2>
+                        <form id="info-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">Nombre *</label>
+                                    <input type="text" id="first-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Apellido *</label>
+                                    <input type="text" id="last-name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Correo electrónico *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Teléfono *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Dirección *</label>
+                                <input type="text" id="address" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">Ciudad *</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postal">Código postal</label>
+                                    <input type="text" id="postal">
+                                </div>
+                            </div>
+                        </form>
+                        <div class="step-actions">
+                            <button type="button" class="btn-back" onclick="prevStep()">Volver</button>
+                            <button type="button" class="btn-next" onclick="nextStep()">Continuar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 3: Entrega -->
+                <div class="checkout-step" id="step-3">
+                    <div class="step-content">
+                        <h2>Paso 3: Método de Entrega</h2>
+                        <div class="delivery-options">
+                            <div class="delivery-option">
+                                <input type="radio" id="delivery-standard" name="delivery" value="standard" checked>
+                                <label for="delivery-standard">
+                                    <div class="option-content">
+                                        <strong>Envío estándar</strong>
+                                        <span class="price">Gratis (Compras sobre $200)</span>
+                                        <span class="time">5-7 días hábiles</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="delivery-option">
+                                <input type="radio" id="delivery-express" name="delivery" value="express">
+                                <label for="delivery-express">
+                                    <div class="option-content">
+                                        <strong>Envío express</strong>
+                                        <span class="price">$15.00</span>
+                                        <span class="time">2-3 días hábiles</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="delivery-option">
+                                <input type="radio" id="delivery-pickup" name="delivery" value="pickup">
+                                <label for="delivery-pickup">
+                                    <div class="option-content">
+                                        <strong>Recoger en tienda</strong>
+                                        <span class="price">Gratis</span>
+                                        <span class="time">Disponible en 24 horas</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="step-actions">
+                            <button type="button" class="btn-back" onclick="prevStep()">Volver</button>
+                            <button type="button" class="btn-next" onclick="nextStep()">Continuar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 4: Pago -->
+                <div class="checkout-step" id="step-4">
+                    <div class="step-content">
+                        <h2>Paso 4: Método de Pago</h2>
+                        <div class="payment-methods">
+                            <div class="payment-method">
+                                <input type="radio" id="payment-card" name="payment" value="card" checked>
+                                <label for="payment-card">
+                                    <i class="fa-solid fa-credit-card"></i>
+                                    <span>Tarjeta de crédito/débito</span>
+                                </label>
+                            </div>
+                            <div id="card-form" class="payment-form">
+                                <div class="form-group">
+                                    <label for="card-number">Número de tarjeta *</label>
+                                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="card-expiry">Fecha de vencimiento *</label>
+                                        <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="card-cvv">CVV *</label>
+                                        <input type="text" id="card-cvv" placeholder="123" maxlength="4" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-name">Nombre en la tarjeta *</label>
+                                    <input type="text" id="card-name" required>
+                                </div>
+                            </div>
+
+                            <div class="payment-method">
+                                <input type="radio" id="payment-transfer" name="payment" value="transfer">
+                                <label for="payment-transfer">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                    <span>Transferencia bancaria</span>
+                                </label>
+                            </div>
+                            <div id="transfer-info" class="payment-form" style="display: none;">
+                                <div class="bank-logos">
+                                    <h3>Bancos disponibles para transferencia:</h3>
+                                    <div class="banks-grid">
+                                        <div class="bank-logo">
+                                            <div class="bank-icon ba">
+                                                <i class="fa-solid fa-building-columns"></i>
+                                            </div>
+                                            <span>Banco Agrícola</span>
+                                            <small>Cuenta: 123-456-789</small>
+                                        </div>
+                                        <div class="bank-logo">
+                                            <div class="bank-icon promerica">
+                                                <i class="fa-solid fa-building-columns"></i>
+                                            </div>
+                                            <span>Promerica</span>
+                                            <small>Cuenta: 987-654-321</small>
+                                        </div>
+                                        <div class="bank-logo">
+                                            <div class="bank-icon cuscatlan">
+                                                <i class="fa-solid fa-building-columns"></i>
+                                            </div>
+                                            <span>Banco Cuscatlán</span>
+                                            <small>Cuenta: 456-789-123</small>
+                                        </div>
+                                        <div class="bank-logo">
+                                            <div class="bank-icon bac">
+                                                <i class="fa-solid fa-building-columns"></i>
+                                            </div>
+                                            <span>BAC</span>
+                                            <small>Cuenta: 789-123-456</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="account-info">
+                                    <p><strong>Banco:</strong> STB GROUP</p>
+                                    <p><strong>Cuenta:</strong> 1234567890123456</p>
+                                    <p><strong>Referencia:</strong> Tu nombre + pedido</p>
+                                </div>
+                                <p class="transfer-note">
+                                    <i class="fa-solid fa-info-circle"></i> Realiza la transferencia bancaria y envía el comprobante a <strong>info@stbgroup.com</strong> con el número de referencia. Procesaremos tu pedido una vez confirmado el pago.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="step-actions">
+                            <button type="button" class="btn-back" onclick="prevStep()">Volver</button>
+                            <button type="button" class="btn-complete" onclick="completeOrder()">Completar Pedido</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen del pedido (sidebar) -->
+            <aside class="order-summary">
+                <h3>Resumen del Pedido</h3>
+                <div class="order-items" id="order-items">
+                    <!-- Se carga dinámicamente -->
+                </div>
+                <div class="order-totals">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="summary-subtotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Envío:</span>
+                        <span id="summary-shipping">Gratis</span>
+                    </div>
+                    <div class="total-row final">
+                        <span>Total:</span>
+                        <span id="summary-total">$0.00</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div id="piedDePagina" class="container">
+            <div>
+                <ul>
+                    <li><a href="#">Acerca de</a></li>
+                    <li><a href="#">Socios</a></li>
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <ul>
+                    <li><a href="condiciones.html">Términos y condiciones</a></li>
+                    <li><a href="privacidad.html">Política de privacidad</a></li>
+                </ul>
+            </div>
+            <div>
+                <a href="index.html" class="logo-link-footer">
+                    <img src="https://stbgroup.com.sv/wp-content/uploads/2023/07/cropped-stb_white-150x150.png" alt="STB Group Logo" class="logo-icon-footer">
+                    <span class="logo-text-footer">STB GROUP</span>
+                </a>
+                <div id="social">
+                    <a href="#"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div id="copyright">
+            © STB GROUP. Derechos reservados.
+        </div>
+    </footer>
+
+    <script src="../js/product-data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>
+

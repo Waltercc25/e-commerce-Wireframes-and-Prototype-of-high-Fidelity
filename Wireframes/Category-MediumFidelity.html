@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo Media Fidelidad - Category Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #212529;
+            line-height: 1.6;
+        }
+
+        .prototype-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: #fff;
+        }
+
+        .prototype-header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1d67cd 0%, #0f172a 100%);
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .prototype-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .prototype-header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* HEADER */
+        .header-mf {
+            background: #ffffff;
+            border-bottom: 1px solid #e9ecef;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content-mf {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-mf {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1d67cd;
+            text-decoration: none;
+        }
+
+        .logo-icon-mf {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1d67cd 0%, #0f172a 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .menu-mf {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .menu-mf li a {
+            padding: 10px 16px;
+            color: #495057;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .menu-mf li a:hover {
+            background-color: #f8f9fa;
+            color: #1d67cd;
+        }
+
+        .menu-mf li a.active {
+            background-color: #1d67cd;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .menu-mf li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #1d67cd;
+            border-radius: 50%;
+        }
+
+        .user-cart-mf {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .user-btn-mf {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            color: #495057;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .user-btn-mf:hover {
+            background-color: #f8f9fa;
+            color: #1d67cd;
+        }
+
+        .cart-mf {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border-radius: 8px;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cart-mf:hover {
+            background: #1d67cd;
+            color: #fff;
+        }
+
+        .cart-badge-mf {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 20px;
+            height: 20px;
+            background: #ff9f00;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            border: 2px solid #fff;
+        }
+
+        /* MAIN CONTENT */
+        .main-container-mf {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .category-title-mf {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #212529;
+            margin-bottom: 40px;
+            letter-spacing: -0.02em;
+        }
+
+        /* GRID DE 2 COLUMNAS */
+        .category-wrapper-mf {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+        }
+
+        /* SIDEBAR DE FILTROS */
+        .filters-sidebar-mf {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e9ecef;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .filters-header-mf {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .filters-title-mf {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .clear-filters-btn-mf {
+            background: transparent;
+            border: none;
+            color: #1d67cd;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            text-decoration: underline;
+        }
+
+        .clear-filters-btn-mf:hover {
+            background: #f8f9fa;
+            color: #1555a3;
+        }
+
+        /* FILTRO DE PRECIO */
+        .filter-section-mf {
+            margin-bottom: 32px;
+        }
+
+        .filter-section-title-mf {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .price-inputs-mf {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .price-input-mf {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: #fff;
+        }
+
+        .price-input-mf:focus {
+            outline: none;
+            border-color: #1d67cd;
+            box-shadow: 0 0 0 3px rgba(29, 103, 205, 0.1);
+        }
+
+        .price-separator-mf {
+            color: #6c757d;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .apply-filter-btn-mf {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1d67cd 0%, #0f172a 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 20px;
+        }
+
+        .apply-filter-btn-mf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(29, 103, 205, 0.3);
+        }
+
+        .price-range-mf {
+            margin-top: 20px;
+        }
+
+        .range-slider-mf {
+            width: 100%;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin-bottom: 12px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .range-slider-mf::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, #1d67cd, #0f172a);
+            border-radius: 3px;
+            transition: width 0.2s ease;
+        }
+
+        .range-labels-mf {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8125rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        /* FILTRO DE MARCA */
+        .brand-filter-mf {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .brand-checkbox-mf {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fff;
+        }
+
+        .brand-checkbox-mf:hover {
+            border-color: #1d67cd;
+            background: #f8f9fa;
+        }
+
+        .brand-checkbox-mf.checked {
+            border-color: #1d67cd;
+            background: rgba(29, 103, 205, 0.05);
+        }
+
+        .checkbox-mf {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #1d67cd;
+            border-radius: 4px;
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .brand-checkbox-mf.checked .checkbox-mf {
+            background: #1d67cd;
+        }
+
+        .checkbox-mf::after {
+            content: '✓';
+            position: absolute;
+            top: -2px;
+            left: 2px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .brand-checkbox-mf.checked .checkbox-mf::after {
+            opacity: 1;
+        }
+
+        .brand-label-mf {
+            flex: 1;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: #212529;
+        }
+
+        /* SECCIÓN DE PRODUCTOS */
+        .products-section-mf {
+            min-height: 500px;
+        }
+
+        .products-header-mf {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .results-count-mf {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            color: #6c757d;
+            font-weight: 500;
+            border: 1px solid #e9ecef;
+        }
+
+        .sort-select-mf {
+            padding: 10px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            background: #fff;
+            color: #212529;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sort-select-mf:focus {
+            outline: none;
+            border-color: #1d67cd;
+            box-shadow: 0 0 0 3px rgba(29, 103, 205, 0.1);
+        }
+
+        .products-grid-mf {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card-mf {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e9ecef;
+        }
+
+        .product-card-mf:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(29, 103, 205, 0.15);
+        }
+
+        .product-image-mf {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image-mf img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card-mf:hover .product-image-mf img {
+            transform: scale(1.05);
+        }
+
+        .product-info-mf {
+            padding: 20px;
+        }
+
+        .product-title-mf {
+            font-size: 1.0625rem;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            min-height: 48px;
+        }
+
+        .product-price-mf {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1d67cd;
+            margin-bottom: 20px;
+        }
+
+        .product-buttons-mf {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-primary-mf {
+            flex: 1;
+            padding: 12px 16px;
+            background: #1d67cd;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary-mf:hover {
+            background: #1555a3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(29, 103, 205, 0.3);
+        }
+
+        .btn-secondary-mf {
+            flex: 1;
+            padding: 12px 16px;
+            background: #ff9f00;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+        }
+
+        .btn-secondary-mf:hover {
+            background: #e68900;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 159, 0, 0.3);
+        }
+
+        /* FOOTER */
+        .footer-mf {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content-mf {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-column-mf h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-list-mf {
+            list-style: none;
+        }
+
+        .footer-list-mf li {
+            margin-bottom: 12px;
+        }
+
+        .footer-list-mf li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-list-mf li a:hover {
+            color: #fff;
+        }
+
+        .footer-logo-mf {
+            text-align: center;
+        }
+
+        .logo-footer-mf {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 24px;
+        }
+
+        .social-icons-mf {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .social-icon-mf {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-icon-mf:hover {
+            background: #1d67cd;
+            transform: translateY(-2px);
+        }
+
+        .copyright-mf {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9375rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .category-wrapper-mf {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-sidebar-mf {
+                position: static;
+                max-height: none;
+            }
+
+            .products-grid-mf {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .category-title-mf {
+                font-size: 2rem;
+            }
+
+            .products-grid-mf {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content-mf {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .menu-mf {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .product-buttons-mf {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="prototype-container">
+        <div class="prototype-header">
+            <h1>PROTOTIPO DE MEDIA FIDELIDAD</h1>
+            <p style="opacity: 0.9; margin-top: 8px;">Category Page - Página de Categoría</p>
+            <span class="badge">Media Fidelidad</span>
+        </div>
+
+        <!-- HEADER -->
+        <header class="header-mf">
+            <div class="header-content-mf">
+                <a href="#" class="logo-mf">
+                    <div class="logo-icon-mf">STB</div>
+                    <span>STB GROUP</span>
+                </a>
+                
+                <ul class="menu-mf">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#" class="active">Laptops</a></li>
+                    <li><a href="#">Accesorios</a></li>
+                    <li><a href="#">Audio</a></li>
+                    <li><a href="#">Gaming</a></li>
+                    <li><a href="#">Productos</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+                
+                <div class="user-cart-mf">
+                    <a href="#" class="user-btn-mf">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Mi cuenta</span>
+                    </a>
+                    <div class="cart-mf">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-badge-mf">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-container-mf">
+            <h1 class="category-title-mf">Laptops</h1>
+            
+            <div class="category-wrapper-mf">
+                <!-- COLUMNA IZQUIERDA - FILTROS -->
+                <aside class="filters-sidebar-mf">
+                    <div class="filters-header-mf">
+                        <h2 class="filters-title-mf">Filtros</h2>
+                        <button class="clear-filters-btn-mf">Limpiar filtros</button>
+                    </div>
+
+                    <!-- Filtro de Precio -->
+                    <div class="filter-section-mf">
+                        <h3 class="filter-section-title-mf">Precio</h3>
+                        
+                        <div class="price-inputs-mf">
+                            <input type="number" class="price-input-mf" placeholder="Mínimo" min="0">
+                            <span class="price-separator-mf">-</span>
+                            <input type="number" class="price-input-mf" placeholder="Máximo" min="0">
+                        </div>
+                        
+                        <button class="apply-filter-btn-mf">Aplicar</button>
+                        
+                        <div class="price-range-mf">
+                            <div class="range-slider-mf"></div>
+                            <div class="range-labels-mf">
+                                <span>$0</span>
+                                <span>$2000+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filtro de Marca -->
+                    <div class="filter-section-mf">
+                        <h3 class="filter-section-title-mf">Marca</h3>
+                        
+                        <div class="brand-filter-mf">
+                            <div class="brand-checkbox-mf checked">
+                                <div class="checkbox-mf"></div>
+                                <span class="brand-label-mf">Dell</span>
+                            </div>
+                            <div class="brand-checkbox-mf">
+                                <div class="checkbox-mf"></div>
+                                <span class="brand-label-mf">Asus</span>
+                            </div>
+                            <div class="brand-checkbox-mf">
+                                <div class="checkbox-mf"></div>
+                                <span class="brand-label-mf">Apple</span>
+                            </div>
+                            <div class="brand-checkbox-mf">
+                                <div class="checkbox-mf"></div>
+                                <span class="brand-label-mf">HP</span>
+                            </div>
+                            <div class="brand-checkbox-mf">
+                                <div class="checkbox-mf"></div>
+                                <span class="brand-label-mf">MSI</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- COLUMNA DERECHA - PRODUCTOS -->
+                <div class="products-section-mf">
+                    <div class="products-header-mf">
+                        <div class="results-count-mf">12 productos encontrados</div>
+                        <select class="sort-select-mf">
+                            <option>Ordenar por: Relevancia</option>
+                            <option>Precio: Menor a Mayor</option>
+                            <option>Precio: Mayor a Menor</option>
+                            <option>Nombre: A-Z</option>
+                        </select>
+                    </div>
+
+                    <div class="products-grid-mf">
+                        <!-- Producto 1 -->
+                        <div class="product-card-mf">
+                            <div class="product-image-mf">
+                                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&h=400&fit=crop&q=80" alt="Laptop">
+                            </div>
+                            <div class="product-info-mf">
+                                <h3 class="product-title-mf">Laptop Gaming Pro 15.6"</h3>
+                                <div class="product-price-mf">$1,299.00</div>
+                                <div class="product-buttons-mf">
+                                    <a href="#" class="btn-primary-mf">Ver</a>
+                                    <a href="#" class="btn-secondary-mf">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Producto 2 -->
+                        <div class="product-card-mf">
+                            <div class="product-image-mf">
+                                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&h=400&fit=crop&q=80" alt="Laptop">
+                            </div>
+                            <div class="product-info-mf">
+                                <h3 class="product-title-mf">MacBook Pro 13" M2</h3>
+                                <div class="product-price-mf">$1,599.00</div>
+                                <div class="product-buttons-mf">
+                                    <a href="#" class="btn-primary-mf">Ver</a>
+                                    <a href="#" class="btn-secondary-mf">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Producto 3 -->
+                        <div class="product-card-mf">
+                            <div class="product-image-mf">
+                                <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=500&h=400&fit=crop&q=80" alt="Laptop">
+                            </div>
+                            <div class="product-info-mf">
+                                <h3 class="product-title-mf">Dell XPS 15 Ultrabook</h3>
+                                <div class="product-price-mf">$1,899.00</div>
+                                <div class="product-buttons-mf">
+                                    <a href="#" class="btn-primary-mf">Ver</a>
+                                    <a href="#" class="btn-secondary-mf">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Producto 4 -->
+                        <div class="product-card-mf">
+                            <div class="product-image-mf">
+                                <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&h=400&fit=crop&q=80" alt="Laptop">
+                            </div>
+                            <div class="product-info-mf">
+                                <h3 class="product-title-mf">Asus ROG Strix G15</h3>
+                                <div class="product-price-mf">$1,449.00</div>
+                                <div class="product-buttons-mf">
+                                    <a href="#" class="btn-primary-mf">Ver</a>
+                                    <a href="#" class="btn-secondary-mf">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Producto 5 -->
+                        <div class="product-card-mf">
+                            <div class="product-image-mf">
+                                <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=500&h=400&fit=crop&q=80" alt="Laptop">
+                            </div>
+                            <div class="product-info-mf">
+                                <h3 class="product-title-mf">HP Spectre x360</h3>
+                                <div class="product-price-mf">$1,299.00</div>
+                                <div class="product-buttons-mf">
+                                    <a href="#" class="btn-primary-mf">Ver</a>
+                                    <a href="#" class="btn-secondary-mf">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Producto 6 -->
+                        <div class="product-card-mf">
+                            <div class="product-image-mf">
+                                <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=500&h=400&fit=crop&q=80" alt="Laptop">
+                            </div>
+                            <div class="product-info-mf">
+                                <h3 class="product-title-mf">MSI Creator Z16</h3>
+                                <div class="product-price-mf">$1,799.00</div>
+                                <div class="product-buttons-mf">
+                                    <a href="#" class="btn-primary-mf">Ver</a>
+                                    <a href="#" class="btn-secondary-mf">Agregar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer-mf">
+            <div class="footer-content-mf">
+                <div class="footer-column-mf">
+                    <h4>Enlaces</h4>
+                    <ul class="footer-list-mf">
+                        <li><a href="#">Acerca de</a></li>
+                        <li><a href="#">Socios</a></li>
+                        <li><a href="#">Trabaja con nosotros</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column-mf">
+                    <h4>Legal</h4>
+                    <ul class="footer-list-mf">
+                        <li><a href="#">Términos y condiciones</a></li>
+                        <li><a href="#">Política de privacidad</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column-mf">
+                    <div class="footer-logo-mf">
+                        <a href="#" class="logo-footer-mf">
+                            <div class="logo-icon-mf">STB</div>
+                            <span>STB GROUP</span>
+                        </a>
+                        <div class="social-icons-mf">
+                            <a href="#" class="social-icon-mf"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon-mf"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon-mf"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright-mf">
+                © STB GROUP. Derechos reservados.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
+

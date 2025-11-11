@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo Media Fidelidad - Product Detail Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #212529;
+            line-height: 1.6;
+        }
+
+        .prototype-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: #fff;
+        }
+
+        .prototype-header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1d67cd 0%, #0f172a 100%);
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .prototype-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .prototype-header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* HEADER */
+        .header-mf {
+            background: #ffffff;
+            border-bottom: 1px solid #e9ecef;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content-mf {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-mf {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1d67cd;
+            text-decoration: none;
+        }
+
+        .logo-icon-mf {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1d67cd 0%, #0f172a 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .menu-mf {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .menu-mf li a {
+            padding: 10px 16px;
+            color: #495057;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .menu-mf li a:hover {
+            background-color: #f8f9fa;
+            color: #1d67cd;
+        }
+
+        .user-cart-mf {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .user-btn-mf {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            color: #495057;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .user-btn-mf:hover {
+            background-color: #f8f9fa;
+            color: #1d67cd;
+        }
+
+        .cart-mf {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border-radius: 8px;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cart-mf:hover {
+            background: #1d67cd;
+            color: #fff;
+        }
+
+        .cart-badge-mf {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 20px;
+            height: 20px;
+            background: #ff9f00;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            border: 2px solid #fff;
+        }
+
+        /* MAIN CONTENT */
+        .main-container-mf {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .back-link-mf {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1d67cd;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            margin-bottom: 32px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link-mf:hover {
+            background-color: #f8f9fa;
+            color: #1555a3;
+        }
+
+        .back-link-mf i {
+            font-size: 0.875rem;
+        }
+
+        /* PRODUCT DETAIL WRAPPER - GRID 2 COLUMNAS */
+        .product-wrapper-mf {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 20px;
+        }
+
+        /* COLUMNA IZQUIERDA - IMAGEN */
+        .product-image-section-mf {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
+            aspect-ratio: 1;
+            position: relative;
+        }
+
+        .product-image-mf {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-image-section-mf:hover .product-image-mf {
+            transform: scale(1.03);
+        }
+
+        /* COLUMNA DERECHA - INFORMACIÓN */
+        .product-info-section-mf {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Categoría */
+        .product-category-mf {
+            padding: 8px 16px;
+            background: rgba(29, 103, 205, 0.1);
+            color: #1d67cd;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            width: fit-content;
+            border-radius: 6px;
+            border: 1px solid rgba(29, 103, 205, 0.2);
+        }
+
+        /* Título del producto */
+        .product-title-mf {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #212529;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        /* Precio */
+        .product-price-mf {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #ff9f00;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .price-currency-mf {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Descripción */
+        .product-description-mf {
+            padding: 24px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            line-height: 1.7;
+            color: #495057;
+            font-size: 1rem;
+            border: 1px solid #e9ecef;
+        }
+
+        /* Características */
+        .product-details-mf {
+            padding: 28px;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .details-title-mf {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .details-list-mf {
+            list-style: none;
+        }
+
+        .details-item-mf {
+            padding: 14px 0 14px 32px;
+            position: relative;
+            color: #495057;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+        }
+
+        .details-item-mf:hover {
+            padding-left: 36px;
+            color: #212529;
+        }
+
+        .details-item-mf::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #1d67cd;
+            font-weight: 700;
+            font-size: 1.125rem;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(29, 103, 205, 0.1);
+            border-radius: 50%;
+        }
+
+        .details-item-mf:last-child {
+            border-bottom: none;
+        }
+
+        /* Botones de acción */
+        .product-actions-mf {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .btn-action-mf {
+            flex: 1;
+            padding: 16px 24px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-add-cart-mf {
+            background: linear-gradient(135deg, #ff9f00 0%, #ff8c00 100%);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(255, 159, 0, 0.3);
+        }
+
+        .btn-add-cart-mf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 159, 0, 0.4);
+            background: linear-gradient(135deg, #ff8c00 0%, #ff7f00 100%);
+        }
+
+        .btn-buy-now-mf {
+            background: linear-gradient(135deg, #1d67cd 0%, #0f172a 100%);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(29, 103, 205, 0.3);
+        }
+
+        .btn-buy-now-mf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(29, 103, 205, 0.4);
+            background: linear-gradient(135deg, #2563eb 0%, #1e293b 100%);
+        }
+
+        .btn-action-mf i {
+            font-size: 1.125rem;
+        }
+
+        /* FOOTER */
+        .footer-mf {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content-mf {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-column-mf h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-list-mf {
+            list-style: none;
+        }
+
+        .footer-list-mf li {
+            margin-bottom: 12px;
+        }
+
+        .footer-list-mf li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-list-mf li a:hover {
+            color: #fff;
+        }
+
+        .footer-logo-mf {
+            text-align: center;
+        }
+
+        .logo-footer-mf {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 24px;
+        }
+
+        .social-icons-mf {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .social-icon-mf {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-icon-mf:hover {
+            background: #1d67cd;
+            transform: translateY(-2px);
+        }
+
+        .copyright-mf {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9375rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .product-wrapper-mf {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .product-title-mf {
+                font-size: 2rem;
+            }
+
+            .product-price-mf {
+                font-size: 1.875rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .product-title-mf {
+                font-size: 1.75rem;
+            }
+
+            .product-price-mf {
+                font-size: 1.5rem;
+            }
+
+            .product-actions-mf {
+                flex-direction: column;
+            }
+
+            .header-content-mf {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .menu-mf {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="prototype-container">
+        <div class="prototype-header">
+            <h1>PROTOTIPO DE MEDIA FIDELIDAD</h1>
+            <p style="opacity: 0.9; margin-top: 8px;">Product Detail Page - Detalle de Producto</p>
+            <span class="badge">Media Fidelidad</span>
+        </div>
+
+        <!-- HEADER -->
+        <header class="header-mf">
+            <div class="header-content-mf">
+                <a href="#" class="logo-mf">
+                    <div class="logo-icon-mf">STB</div>
+                    <span>STB GROUP</span>
+                </a>
+                
+                <ul class="menu-mf">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Productos</a></li>
+                    <li><a href="#">Laptops</a></li>
+                    <li><a href="#">Accesorios</a></li>
+                    <li><a href="#">Audio</a></li>
+                    <li><a href="#">Gaming</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+                
+                <div class="user-cart-mf">
+                    <a href="#" class="user-btn-mf">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Mi cuenta</span>
+                    </a>
+                    <div class="cart-mf">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-badge-mf">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-container-mf">
+            <!-- Link de regreso -->
+            <a href="#" class="back-link-mf">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Volver a productos</span>
+            </a>
+
+            <!-- Grid de 2 columnas -->
+            <div class="product-wrapper-mf">
+                <!-- COLUMNA IZQUIERDA - IMAGEN -->
+                <div class="product-image-section-mf">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&h=800&fit=crop&q=90" alt="Laptop Gaming Pro 15.6" class="product-image-mf">
+                </div>
+
+                <!-- COLUMNA DERECHA - INFORMACIÓN -->
+                <div class="product-info-section-mf">
+                    <!-- Categoría -->
+                    <div class="product-category-mf">
+                        Laptops
+                    </div>
+
+                    <!-- Título -->
+                    <h1 class="product-title-mf">
+                        Laptop Gaming Pro 15.6" Intel Core i7
+                    </h1>
+
+                    <!-- Precio -->
+                    <div class="product-price-mf">
+                        <span class="price-currency-mf">$</span>
+                        <span>1,299.00</span>
+                    </div>
+
+                    <!-- Descripción -->
+                    <div class="product-description-mf">
+                        <p>Experimenta un rendimiento excepcional con esta Laptop Gaming Pro de 15.6 pulgadas. Equipada con procesador Intel Core i7 de última generación, tarjeta gráfica dedicada y 16GB de RAM, está diseñada para gamers y profesionales que exigen lo mejor.</p>
+                        <p style="margin-top: 12px;">Su pantalla Full HD de alta calidad y almacenamiento SSD ultrarrápido garantizan una experiencia visual y de rendimiento sin igual.</p>
+                    </div>
+
+                    <!-- Características -->
+                    <div class="product-details-mf">
+                        <h3 class="details-title-mf">Características</h3>
+                        <ul class="details-list-mf">
+                            <li class="details-item-mf">Procesador Intel Core i7 de 11va generación</li>
+                            <li class="details-item-mf">16GB RAM DDR4 (expandible hasta 32GB)</li>
+                            <li class="details-item-mf">Tarjeta gráfica NVIDIA RTX 3060 6GB</li>
+                            <li class="details-item-mf">Pantalla 15.6" Full HD IPS 144Hz</li>
+                            <li class="details-item-mf">Almacenamiento SSD 512GB NVMe</li>
+                            <li class="details-item-mf">Teclado RGB retroiluminado</li>
+                            <li class="details-item-mf">Batería de larga duración (hasta 8 horas)</li>
+                            <li class="details-item-mf">Puertos: USB-C, USB 3.0, HDMI, Ethernet</li>
+                        </ul>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="product-actions-mf">
+                        <a href="#" class="btn-action-mf btn-add-cart-mf">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Agregar al carrito</span>
+                        </a>
+                        <a href="#" class="btn-action-mf btn-buy-now-mf">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Comprar ahora</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer-mf">
+            <div class="footer-content-mf">
+                <div class="footer-column-mf">
+                    <h4>Enlaces</h4>
+                    <ul class="footer-list-mf">
+                        <li><a href="#">Acerca de</a></li>
+                        <li><a href="#">Socios</a></li>
+                        <li><a href="#">Trabaja con nosotros</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column-mf">
+                    <h4>Legal</h4>
+                    <ul class="footer-list-mf">
+                        <li><a href="#">Términos y condiciones</a></li>
+                        <li><a href="#">Política de privacidad</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column-mf">
+                    <div class="footer-logo-mf">
+                        <a href="#" class="logo-footer-mf">
+                            <div class="logo-icon-mf">STB</div>
+                            <span>STB GROUP</span>
+                        </a>
+                        <div class="social-icons-mf">
+                            <a href="#" class="social-icon-mf"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon-mf"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon-mf"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright-mf">
+                © STB GROUP. Derechos reservados.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
+

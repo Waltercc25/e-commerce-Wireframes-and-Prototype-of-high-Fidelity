@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Confirmación de Pedido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .wireframe-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 2px solid #000;
+            padding: 20px;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #000;
+            padding-bottom: 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* HEADER */
+        .header-wf {
+            border: 2px dashed #333;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #e8e8e8;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wf {
+            width: 120px;
+            height: 50px;
+            border: 1px solid #000;
+            background-color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .menu-wf {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .menu-wf li {
+            border: 1px solid #333;
+            padding: 8px 15px;
+            background-color: #fff;
+        }
+
+        .user-cart-wf {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .user-btn-wf {
+            border: 1px solid #333;
+            padding: 8px 15px;
+            background-color: #fff;
+        }
+
+        .cart-wf {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #333;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .cart-badge-wf {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background-color: #ff9f00;
+            border-radius: 50%;
+            border: 1px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        /* MAIN CONTENT */
+        .main-content-wf {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        /* ICONO DE CONFIRMACIÓN */
+        .confirmation-icon-wf {
+            width: 100px;
+            height: 100px;
+            border: 3px solid #27ae60;
+            border-radius: 50%;
+            background-color: rgba(39, 174, 96, 0.2);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .confirmation-icon-wf::before {
+            content: '✓';
+            font-size: 50px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .confirmation-icon-wf::after {
+            content: 'Icono Check';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #666;
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        /* TÍTULO */
+        .confirmation-title-wf {
+            border: 2px dashed #333;
+            padding: 15px 40px;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+            font-size: 32px;
+            font-weight: bold;
+            display: inline-block;
+            min-width: 300px;
+        }
+
+        /* MENSAJE */
+        .confirmation-message-wf {
+            border: 1px dashed #666;
+            padding: 12px 30px;
+            margin-bottom: 40px;
+            background-color: #f0f0f0;
+            font-size: 18px;
+            display: inline-block;
+            min-width: 500px;
+            max-width: 600px;
+        }
+
+        /* DETALLES DEL PEDIDO */
+        .order-details-wf {
+            border: 2px dashed #333;
+            padding: 30px;
+            margin-bottom: 30px;
+            background-color: #f8f9fa;
+            text-align: left;
+            border-radius: 5px;
+        }
+
+        .order-details-title-wf {
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .detail-row-wf {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .detail-row-wf:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label-wf {
+            height: 18px;
+            width: 150px;
+            background-color: #ddd;
+            border: 1px solid #999;
+        }
+
+        .detail-value-wf {
+            height: 18px;
+            width: 200px;
+            background-color: #ccc;
+            border: 1px solid #999;
+        }
+
+        /* BOTONES DE ACCIÓN */
+        .action-buttons-wf {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-wf {
+            border: 2px solid #1d67cd;
+            padding: 15px 40px;
+            background-color: #1d67cd;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 5px;
+            min-width: 180px;
+            text-align: center;
+            position: relative;
+        }
+
+        .btn-primary-wf::after {
+            content: 'A - Btn Primary';
+            position: absolute;
+            bottom: -25px;
+            left: 10px;
+            font-size: 10px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .btn-secondary-wf {
+            border: 2px solid #1d67cd;
+            padding: 15px 40px;
+            background-color: #fff;
+            color: #1d67cd;
+            font-weight: bold;
+            border-radius: 5px;
+            min-width: 180px;
+            text-align: center;
+            position: relative;
+        }
+
+        .btn-secondary-wf::after {
+            content: 'A - Btn Secondary';
+            position: absolute;
+            bottom: -25px;
+            left: 10px;
+            font-size: 10px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* FOOTER */
+        .footer-wf {
+            border: 2px dashed #333;
+            padding: 30px 20px;
+            margin-top: 40px;
+            background-color: #1a1a2e;
+            color: #fff;
+        }
+
+        .footer-content-wf {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column-wf {
+            border: 1px solid #fff;
+            padding: 15px;
+        }
+
+        .footer-list-wf {
+            list-style: none;
+        }
+
+        .footer-list-wf li {
+            height: 20px;
+            background-color: rgba(255,255,255,0.2);
+            border: 1px solid #fff;
+            margin-bottom: 8px;
+        }
+
+        .footer-logo-wf {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #fff;
+            background-color: rgba(255,255,255,0.1);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icons-wf {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .social-icon-wf {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #fff;
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .copyright-wf {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #fff;
+            height: 30px;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* LABELS */
+        .label {
+            font-size: 10px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* NOTAS */
+        .notes {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 5px;
+        }
+
+        .notes h3 {
+            margin-bottom: 15px;
+            color: #856404;
+        }
+
+        .notes ul {
+            line-height: 1.8;
+            color: #856404;
+        }
+
+        .notes li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu-wf {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .action-buttons-wf {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <h1 class="title">WIREFRAME - CONFIRMACIÓN DE PEDIDO (BAJA FIDELIDAD)</h1>
+
+        <!-- HEADER -->
+        <div class="header-wf">
+            <div class="header-content">
+                <div class="logo-wf">LOGO STB GROUP</div>
+                
+                <ul class="menu-wf">
+                    <li>Home</li>
+                    <li>Productos</li>
+                    <li>Laptops</li>
+                    <li>Accesorios</li>
+                    <li>Audio</li>
+                    <li>Gaming</li>
+                    <li>Contacto</li>
+                </ul>
+                
+                <div class="user-cart-wf">
+                    <div class="user-btn-wf">👤 Mi cuenta</div>
+                    <div class="cart-wf">
+                        🛒
+                        <div class="cart-badge-wf">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="label">Header: Logo | Menú Navegación | Usuario y Carrito</div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content-wf">
+            <!-- ICONO DE CONFIRMACIÓN -->
+            <div class="confirmation-icon-wf"></div>
+
+            <!-- TÍTULO -->
+            <div class="confirmation-title-wf">
+                ¡Pedido Confirmado!
+            </div>
+            <div class="label">H1 - Título de confirmación</div>
+
+            <!-- MENSAJE -->
+            <div class="confirmation-message-wf">
+                Gracias por tu compra. Hemos recibido tu pedido y te enviaremos un correo de confirmación en breve.
+            </div>
+            <div class="label">P - Mensaje de confirmación</div>
+
+            <!-- DETALLES DEL PEDIDO -->
+            <div class="order-details-wf">
+                <div class="order-details-title-wf">Detalles del Pedido</div>
+                
+                <div class="detail-row-wf">
+                    <div class="detail-label-wf"></div>
+                    <div class="detail-value-wf"></div>
+                </div>
+                <div class="label" style="text-align: left; margin-bottom: 8px;">Número de pedido: #ORD-12345</div>
+                
+                <div class="detail-row-wf">
+                    <div class="detail-label-wf"></div>
+                    <div class="detail-value-wf"></div>
+                </div>
+                <div class="label" style="text-align: left; margin-bottom: 8px;">Fecha: [Fecha actual]</div>
+                
+                <div class="detail-row-wf">
+                    <div class="detail-label-wf"></div>
+                    <div class="detail-value-wf"></div>
+                </div>
+                <div class="label" style="text-align: left; margin-bottom: 8px;">Total: $0.00</div>
+                
+                <div class="detail-row-wf">
+                    <div class="detail-label-wf"></div>
+                    <div class="detail-value-wf"></div>
+                </div>
+                <div class="label" style="text-align: left;">Método de pago: [Tarjeta/Transferencia]</div>
+            </div>
+            <div class="label">Sección Detalles: Información del pedido en formato tabla</div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="action-buttons-wf">
+                <div class="btn-primary-wf">
+                    Seguir Comprando
+                </div>
+                <div class="btn-secondary-wf">
+                    Imprimir Pedido
+                </div>
+            </div>
+            <div class="label" style="margin-top: 30px;">Botones de acción: Primario (azul) y Secundario (outline)</div>
+        </main>
+
+        <!-- FOOTER -->
+        <div class="footer-wf">
+            <div class="footer-content-wf">
+                <div class="footer-column-wf">
+                    <ul class="footer-list-wf">
+                        <li>Acerca de</li>
+                        <li>Socios</li>
+                        <li>Trabaja con nosotros</li>
+                        <li>Contacto</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column-wf">
+                    <ul class="footer-list-wf">
+                        <li>Términos y condiciones</li>
+                        <li>Política de privacidad</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column-wf" style="text-align: center;">
+                    <div class="footer-logo-wf">LOGO</div>
+                    <div class="social-icons-wf">
+                        <div class="social-icon-wf"></div>
+                        <div class="social-icon-wf"></div>
+                        <div class="social-icon-wf"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright-wf">
+                © STB GROUP. Derechos reservados.
+            </div>
+            <div class="label" style="color: #fff; margin-top: 10px;">Footer: Enlaces | Logo y redes sociales | Copyright</div>
+        </div>
+
+        <!-- NOTAS -->
+        <div class="notes">
+            <h3>📋 Notas del Wireframe:</h3>
+            <ul>
+                <li><strong>Header:</strong> Logo, menú de navegación estándar y botones de usuario/carrito (carrito muestra "0" ya que se limpia después del pedido)</li>
+                <li><strong>Icono de Confirmación:</strong> Círculo verde con check (✓) centrado, indica éxito del pedido</li>
+                <li><strong>Título:</strong> "¡Pedido Confirmado!" - mensaje principal de éxito</li>
+                <li><strong>Mensaje:</strong> Texto explicativo que informa al usuario sobre el envío del correo de confirmación</li>
+                <li><strong>Detalles del Pedido:</strong> Sección con información clave:
+                    <ul style="margin-top: 5px; margin-left: 20px;">
+                        <li>Número de pedido (generado automáticamente: #ORD-XXXXX)</li>
+                        <li>Fecha del pedido (fecha actual formateada)</li>
+                        <li>Total del pedido (cargado desde localStorage)</li>
+                        <li>Método de pago (Tarjeta o Transferencia bancaria)</li>
+                    </ul>
+                </li>
+                <li><strong>Botones de Acción:</strong>
+                    <ul style="margin-top: 5px; margin-left: 20px;">
+                        <li><strong>Botón Primario (Azul):</strong> "Seguir Comprando" - enlaza a SalesPage.HTML</li>
+                        <li><strong>Botón Secundario (Outline):</strong> "Imprimir Pedido" - ejecuta window.print()</li>
+                    </ul>
+                </li>
+                <li><strong>Datos dinámicos:</strong> La página carga información del pedido desde localStorage (clave: 'lastOrder')</li>
+                <li><strong>Carrito limpio:</strong> El carrito se limpia automáticamente después de completar el pedido</li>
+                <li><strong>Footer:</strong> Enlaces estándar del sitio, logo y redes sociales</li>
+                <li><strong>Responsive:</strong> Los botones se apilan verticalmente en pantallas pequeñas</li>
+                <li><strong>Centrado:</strong> Todo el contenido principal está centrado para destacar el mensaje de confirmación</li>
+            </ul>
+        </div>
+
+        <!-- ESPECIFICACIONES TÉCNICAS -->
+        <div style="margin-top: 20px; padding: 15px; background-color: #e3f2fd; border: 1px solid #2196f3; border-radius: 5px;">
+            <h4 style="color: #1565c0; margin-bottom: 10px;">🔧 Especificaciones Técnicas:</h4>
+            <div style="font-size: 12px; line-height: 1.6; color: #1565c0;">
+                <p><strong>Archivo:</strong> order-confirmation.html</p>
+                <p><strong>Contenedor principal:</strong> .confirmation-container (max-width: 800px, centrado)</p>
+                <p><strong>Icono:</strong> Font Awesome check icon (fa-solid fa-check) en círculo verde (#27ae60)</p>
+                <p><strong>Fuente de datos:</strong> localStorage.getItem('lastOrder') - JSON con información del pedido</p>
+                <p><strong>Campos dinámicos:</strong>
+                    <ul style="margin-left: 20px; margin-top: 5px;">
+                        <li>order-number: Generado aleatoriamente (#ORD-XXXXX)</li>
+                        <li>order-date: Fecha actual formateada en español</li>
+                        <li>order-total: Total del pedido desde lastOrder.totals.total</li>
+                        <li>payment-method: Método desde lastOrder.step4.paymentMethod</li>
+                    </ul>
+                </p>
+                <p><strong>Acciones:</strong>
+                    <ul style="margin-left: 20px; margin-top: 5px;">
+                        <li>Seguir Comprando: Link a SalesPage.HTML</li>
+                        <li>Imprimir: onclick="window.print()" - imprime la página</li>
+                    </ul>
+                </p>
+                <p><strong>Carrito:</strong> Se limpia automáticamente después de completar el pedido (localStorage.setItem('cart', JSON.stringify([])))</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
